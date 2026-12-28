@@ -1,16 +1,25 @@
-from bisect import bisect_left, bisect_right
+from bisect import bisect_left
 
 
 def load_times(kho_a, kho_b):
-    # Gộp hai list giờ tạo đơn (mỗi list đã xếp tăng dần).
-    return kho_a + kho_b
+    merged = []
+    i = j = 0
+    while i < len(kho_a) and j < len(kho_b):
+        if kho_a[i] <= kho_b[j]:
+            merged.append(kho_a[i])
+            i += 1
+        else:
+            merged.append(kho_b[j])
+            j += 1
+    merged.extend(kho_a[i:])
+    merged.extend(kho_b[j:])
+    return merged
 
 
 def count_in_window(times, start, end):
-    # Số đơn có giờ tạo trong khung [start, end): gồm start, không gồm end.
     if start > end:
         return f"Khung giờ không hợp lệ: {start} - {end}"
-    return bisect_right(times, end) - bisect_left(times, start)
+    return bisect_left(times, end) - bisect_left(times, start)
 
 
 if __name__ == "__main__":
